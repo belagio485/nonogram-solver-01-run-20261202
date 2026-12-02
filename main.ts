@@ -500,9 +500,31 @@ function renderGrid(puzzle, grid) {
   return rows.join("\n") + "\n";
 }
 
+function resolveRoots() {
+  const candidates = [
+    "/input",
+    "input",
+    path.join(__dirname, "input"),
+    path.join(__dirname, "..", "input"),
+  ];
+  for (const cand of candidates) {
+    try {
+      if (fs.readdirSync(cand).length > 0) {
+        const out =
+          cand === "/input" ? "/output" : path.join(path.dirname(cand), "output");
+        return { inputRoot: cand, outputRoot: out };
+      }
+    } catch (err) {
+      // try the next candidate
+    }
+  }
+  return { inputRoot: "/input", outputRoot: "/output" };
+}
+
 function main() {
-  const inputRoot = "/input";
-  const outputRoot = "/output";
+  const roots = resolveRoots();
+  const inputRoot = roots.inputRoot;
+  const outputRoot = roots.outputRoot;
   let ids = [];
   try {
     ids = fs
