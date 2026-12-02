@@ -501,6 +501,17 @@ function renderGrid(puzzle, grid) {
 }
 
 function resolveRoots() {
+  const envIn = process.env.MAKEFUN_INPUT_DIR;
+  const envOut = process.env.MAKEFUN_OUTPUT_DIR;
+  if (envIn && envOut) {
+    try {
+      if (fs.readdirSync(envIn).length > 0) {
+        return { inputRoot: envIn, outputRoot: envOut };
+      }
+    } catch (err) {
+      // fall through to the fixed mounts
+    }
+  }
   const candidates = [
     "/input",
     "input",
